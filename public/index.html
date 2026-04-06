@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nightsade Floor Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-tile"></span>
+        <span class="brand-mark-line"></span>
+        <span class="brand-mark-dot"></span>
+      </div>
+      <div class="brand-copy">
+        <p class="eyebrow">Friendly floors. Lasting finish.</p>
+        <h1>Nightsade Floor Lab</h1>
+      </div>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/review">Review Portal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Beautiful upgrades without the hassle</p>
+          <h2>Garage floors that feel polished, durable, and easy to live with.</h2>
+          <p class="hero-text">We help homeowners turn worn concrete into a clean, welcoming space with epoxy systems built for everyday use, weekend projects, and years of wear.</p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="/services">See Services</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>1-Day</strong>
+              <span>typical install timeline</span>
+            </div>
+            <div>
+              <strong>Low-Maintenance</strong>
+              <span>easy cleanup and care</span>
+            </div>
+            <div>
+              <strong>Custom Finish</strong>
+              <span>colors made to match your space</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <p class="card-label">Why homeowners choose epoxy</p>
+          <ul class="feature-list">
+            <li>Resists stains, tire marks, and daily scuffs</li>
+            <li>Brightens the room with a cleaner, finished look</li>
+            <li>Adds slip-resistant texture options for peace of mind</li>
+            <li>Works well for home gyms with a durable, easier-to-clean surface</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section-grid">
+        <article class="info-card">
+          <p class="eyebrow">Our approach</p>
+          <h3>Practical, warm, and built around real garages</h3>
+          <p>We focus on surface prep, durable coatings, and straightforward communication so the process feels easy from estimate to final walkthrough.</p>
+        </article>
+        <article class="info-card accent-card">
+          <p class="eyebrow">Popular for</p>
+          <h3>Family garages, hobby spaces, and cleaner storage areas</h3>
+          <p>Whether you park daily, work on projects, or want a cleaner entry into the house, we tailor the finish to how you actually use the room.</p>
+        </article>
+      </section>
+
+      <section class="service-preview">
+        <div class="section-heading">
+          <p class="eyebrow">What we offer</p>
+          <h2>Clean design with real-world durability</h2>
+        </div>
+        <div class="card-grid">
+          <article class="service-card">
+            <h3>Garage Floor Coatings</h3>
+            <p>A strong, seamless upgrade that makes the whole garage feel brighter and more finished.</p>
+          </article>
+          <article class="service-card">
+            <h3>Concrete Prep & Repair</h3>
+            <p>We patch, grind, and prepare the slab so the final coating bonds well and looks right.</p>
+          </article>
+          <article class="service-card">
+            <h3>Color Flake Finishes</h3>
+            <p>Choose from inviting blends and textures that hide dust while adding character.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="section-heading">
+          <p class="eyebrow">Start here</p>
+          <h2>Tell us about your garage.</h2>
+          <p>Share a few details and we will follow up with next steps and pricing guidance.</p>
+        </div>
+        <form id="contactForm" class="contact-form" method="POST" action="/contact">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Garage size</span>
+            <select name="garageSize" required>
+              <option value="">Select garage size</option>
+              <option value="One-car garage">One-car garage</option>
+              <option value="Two-car garage">Two-car garage</option>
+              <option value="Three-car or larger">Three-car or larger</option>
+            </select>
+          </label>
+          <label>
+            <span>Primary use</span>
+            <select name="garageUse" required>
+              <option value="">Select primary use</option>
+              <option value="Parking cars">Parking cars</option>
+              <option value="Storage">Storage</option>
+              <option value="Parking and storage">Parking and storage</option>
+              <option value="Workshop or hobby space">Workshop or hobby space</option>
+            </select>
+          </label>
+          <label class="full-width">
+            <span>Preferred completion date</span>
+            <input type="date" name="projectDate" required>
+          </label>
+          <label class="full-width">
+            <span>Project details</span>
+            <textarea name="message" placeholder="Tell us about your garage, timeline, or finish preferences." required></textarea>
+          </label>
+          <button class="button button-primary full-width" type="submit">Request My Quote</button>
+        </form>
+        <div id="formResponse" class="form-response" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        garageSize: form.garageSize.value,
+        garageUse: form.garageUse.value,
+        projectDate: form.projectDate.value,
+        message: form.message.value
+      };
+      const res = await fetch('/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      document.getElementById('formResponse').textContent = result.message;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

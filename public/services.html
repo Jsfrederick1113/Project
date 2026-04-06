@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nightsade Floor Lab Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-tile"></span>
+        <span class="brand-mark-line"></span>
+        <span class="brand-mark-dot"></span>
+      </div>
+      <div class="brand-copy">
+        <p class="eyebrow">Our service lineup</p>
+        <h1>Solutions for garages that need to work hard and look good.</h1>
+      </div>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/review">Review Portal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <div class="hero-copy">
+          <p class="eyebrow">What we handle</p>
+          <h2>From prep work to the finished coating, we cover the details that make the floor last.</h2>
+          <p class="hero-text">Each project starts with the condition of your slab and ends with a finish chosen for your space, traffic, and style preferences.</p>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <article class="service-card">
+          <h3>Garage Floor Coating</h3>
+          <p>A durable epoxy system that upgrades the garage from bare concrete to a clean, polished surface.</p>
+        </article>
+        <article class="service-card">
+          <h3>Basement Epoxy Flooring</h3>
+          <p>Moisture-conscious coatings for lower-level spaces that need a tougher, easier-to-clean finish.</p>
+        </article>
+        <article class="service-card">
+          <h3>Commercial Solutions</h3>
+          <p>Hard-working floors for shops, storage areas, and light commercial environments.</p>
+        </article>
+        <article class="service-card">
+          <h3>Custom Colors & Designs</h3>
+          <p>Flake blends and finish options that soften the industrial feel and fit your home better.</p>
+        </article>
+        <article class="service-card">
+          <h3>Concrete Repair & Preparation</h3>
+          <p>Crack filling, grinding, and surface prep done right before any coating goes down.</p>
+        </article>
+        <article class="service-card">
+          <h3>Protective Topcoats</h3>
+          <p>Added durability, UV stability, and easier long-term maintenance where it matters most.</p>
+        </article>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="section-heading">
+          <p class="eyebrow">Have a specific project?</p>
+          <h2>Send the details and we will point you to the right system.</h2>
+        </div>
+        <form id="contactForm" class="contact-form" method="POST" action="/contact">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Garage size</span>
+            <select name="garageSize" required>
+              <option value="">Select garage size</option>
+              <option value="One-car garage">One-car garage</option>
+              <option value="Two-car garage">Two-car garage</option>
+              <option value="Three-car or larger">Three-car or larger</option>
+            </select>
+          </label>
+          <label>
+            <span>Primary use</span>
+            <select name="garageUse" required>
+              <option value="">Select primary use</option>
+              <option value="Parking cars">Parking cars</option>
+              <option value="Storage">Storage</option>
+              <option value="Parking and storage">Parking and storage</option>
+              <option value="Workshop or hobby space">Workshop or hobby space</option>
+            </select>
+          </label>
+          <label class="full-width">
+            <span>Preferred completion date</span>
+            <input type="date" name="projectDate" required>
+          </label>
+          <label class="full-width">
+            <span>Project details</span>
+            <textarea name="message" placeholder="What kind of space are you upgrading?" required></textarea>
+          </label>
+          <button class="button button-primary full-width" type="submit">Send Project Details</button>
+        </form>
+        <div id="formResponse" class="form-response" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        garageSize: form.garageSize.value,
+        garageUse: form.garageUse.value,
+        projectDate: form.projectDate.value,
+        message: form.message.value
+      };
+      const res = await fetch('/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      document.getElementById('formResponse').textContent = result.message;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "nightsade-floor-lab",
+  "version": "1.0.0",
+  "description": "Node.js project for Nightsade Floor Lab.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.1"
+  }
+}

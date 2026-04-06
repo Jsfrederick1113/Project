@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nightsade Floor Lab Review Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header review-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-tile"></span>
+        <span class="brand-mark-line"></span>
+        <span class="brand-mark-dot"></span>
+      </div>
+      <div class="brand-copy">
+        <p class="eyebrow">Internal access</p>
+        <h1>Nightsade Floor Lab Review Portal</h1>
+      </div>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/review">Review Portal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="review-hero">
+        <div class="section-heading">
+          <p class="eyebrow">Lead intake</p>
+          <h2>Recent quote requests in one place.</h2>
+          <p>Use this page to review garage size, intended use, requested timing, and customer notes without digging through raw requests.</p>
+        </div>
+        <div class="review-summary">
+          <div class="summary-card">
+            <span>Total submissions</span>
+            <strong id="submissionCount">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>Latest activity</span>
+            <strong id="latestSubmission">No submissions yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="review-board">
+        <div class="review-board-header">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2>Incoming requests</h2>
+          </div>
+          <button id="refreshSubmissions" class="button button-secondary" type="button">Refresh</button>
+        </div>
+        <div id="emptyState" class="review-empty">No submissions yet. New contact form entries will appear here.</div>
+        <div id="submissionList" class="submission-list" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const submissionList = document.getElementById('submissionList');
+    const emptyState = document.getElementById('emptyState');
+    const submissionCount = document.getElementById('submissionCount');
+    const latestSubmission = document.getElementById('latestSubmission');
+
+    function formatDate(value) {
+      if (!value) {
+        return 'Not provided';
+      }
+
+      return new Date(value).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function formatTimestamp(value) {
+      return new Date(value).toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function renderSubmissions(items) {
+      submissionCount.textContent = String(items.length);
+      latestSubmission.textContent = items.length ? formatTimestamp(items[0].submittedAt) : 'No submissions yet';
+
+      if (!items.length) {
+        submissionList.hidden = true;
+        emptyState.hidden = false;
+        submissionList.innerHTML = '';
+        return;
+      }
+
+      emptyState.hidden = true;
+      submissionList.hidden = false;
+      submissionList.innerHTML = items.map((item) => `
+        <article class="submission-card">
+          <div class="submission-topline">
+            <div>
+              <p class="submission-name">${item.name}</p>
+              <p class="submission-email">${item.email}</p>
+            </div>
+            <div class="submission-actions">
+              <div class="submission-meta">
+                <span>${formatTimestamp(item.submittedAt)}</span>
+              </div>
+              <button class="button delete-button" type="button" data-submission-id="${item.id}">Delete</button>
+            </div>
+          </div>
+          <dl class="submission-details">
+            <div>
+              <dt>Garage size</dt>
+              <dd>${item.garageSize || 'Not provided'}</dd>
+            </div>
+            <div>
+              <dt>Primary use</dt>
+              <dd>${item.garageUse || 'Not provided'}</dd>
+            </div>
+            <div>
+              <dt>Requested by</dt>
+              <dd>${formatDate(item.projectDate)}</dd>
+            </div>
+          </dl>
+          <div class="submission-message">
+            <p class="message-label">Project details</p>
+            <p>${item.message || 'No additional notes.'}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function deleteSubmission(submissionId) {
+      const confirmed = window.confirm('Delete this incoming request?');
+
+      if (!confirmed) {
+        return;
+      }
+
+      const response = await fetch(`/api/submissions/${submissionId}`, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) {
+        window.alert('Unable to delete the request right now.');
+        return;
+      }
+
+      await loadSubmissions();
+    }
+
+    submissionList.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-submission-id]');
+
+      if (!button) {
+        return;
+      }
+
+      deleteSubmission(button.dataset.submissionId);
+    });
+
+    async function loadSubmissions() {
+      const response = await fetch('/api/submissions');
+      const items = await response.json();
+      renderSubmissions(items);
+    }
+
+    document.getElementById('refreshSubmissions').addEventListener('click', loadSubmissions);
+    loadSubmissions();
+  </script>
+</body>
+</html>
